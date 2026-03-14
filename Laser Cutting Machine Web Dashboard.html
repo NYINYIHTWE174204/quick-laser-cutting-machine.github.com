@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA Compatible" content="IE-Edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>My Website</title>
+</head>
+<body>
+    Welcome to Quick Laser Cutting Machine Online Web Page Dashboard !!!<br>
+    
+</body>  
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCADA Dashboard</title>
+<style>
+    body { font-family: Arial, sans-serif; background-color: #f0f2f5; margin: 0; padding: 15px; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid #007bff; }
+    .card h3 { margin: 0 0 10px 0; color: #333; }
+    .value { font-size: 2em; font-weight: bold; color: #007bff; }
+    .unit { font-size: 0.5em; color: #666; }
+    .string { font-size: 1.3em;font-weight: bold; color: #666; }
+    .status-ok { border-left-color: #28a745; }
+    .status-warn { border-left-color: #ffc107; }
+    .status-normal { border-left-color: #07fff3; }
+    .status-info { border-left-color: #2c07ff; }
+    .status-enable { border-left-color: #ee13e3; }
+    .status-stable { border-left-color: #ee1355; }
+    .ok { font-size: 1.5em; font-weight: bold; color: #007bff; }
+</style>
+</head>
+<body>
+<h1 style="text-align:center;">QUICK LASER CUTTING MACHINE MES DATA</h1>
+<div class="dashboard-grid">
+    <!-- Sensor Card 1 -->
+    <div class="card status-info">
+        <h3>Device ID</h3>
+        <div class="value"><span id="id-val">5</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 2 -->
+    <div class="card status-normal">
+        <h3>Network Status</h3>
+        <div class="string"><span id="Ok">Ok</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 3 -->
+     <div class="card status-enable">
+        <h3>Online Status</h3>
+        <div class="string"><span id="Connected">Connected</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 4 -->
+     <div class="card status-stable">
+        <h3>Machine Status</h3>
+        <div class="string"><span id="Running">Running</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 5 -->
+     <div class="card status-info">
+        <h3>Table Status</h3>
+        <div class="string"><span id="In Operation">In Operation</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 6 -->
+     <div class="card status-normal">
+        <h3>Emergency</h3>
+        <div class="string"><span id="Stop">Stop</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 7 -->
+    <div class="card status-enable">
+        <h3>Alarm List</h3>
+        <div class="string"><span id="Axis Fault">Axis Fault</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 8 -->
+     <div class="card status-stable">
+        <h3>Total Running Time</h3>
+        <div class="value"><span id="hour-val">24</span> <span class="unit">hrs</span></div>
+    </div>
+    <!-- Sensor Card 9 -->
+     <div class="card status-info">
+        <h3>Machine Mode</h3>
+        <div class="string"><span id="Auto">Auto</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 10 -->
+     <div class="card status-normal">
+        <h3>Axis Name</h3>
+        <div class="string"><span id="X-Axis">X-Axis</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 11 -->
+     <div class="card status-enable">
+        <h3>Current Material</h3>
+        <div class="string"><span id="Mild-Steel">Mild-Steel</span> <span class="unit"></span></div>
+    </div>
+    <!-- Sensor Card 12 -->
+     <div class="card status-stable">
+        <h3>Current Length</h3>
+        <div class="value"><span id="mm-val">24</span> <span class="unit">mm</span></div>
+    </div>
+    <!-- Sensor Card 13 -->
+     <div class="card status-info">
+        <h3>Current Width</h3>
+        <div class="value"><span id="mmm-val">30.5</span> <span class="unit">mm</span></div>
+    </div>
+    <!-- Sensor Card 14 -->
+     <div class="card status-normal">
+        <h3>Current Thickness</h3>
+        <div class="value"><span id="m-val">40.8</span> <span class="unit">mm</span></div>
+    </div>
+    <!-- Sensor Card 15 -->
+    <div class="card status-ok">
+        <h3>Temperature</h3>
+        <div class="value"><span id="temp-val">72.5</span> <span class="unit">°C</span></div>
+    </div>
+    <!-- Sensor Card 16 -->
+    <div class="card status-warn">
+        <h3>Pressure</h3>
+        <div class="value"><span id="press-val">10.2</span> <span class="unit">bar</span></div>
+    </div>
+</div>
+
+<script>
+    // Simulate real-time data update
+    function updateDashboard() {
+        document.getElementById('temp-val').innerText = (Math.random() * 10 + 70).toFixed(1);
+        document.getElementById('press-val').innerText = (Math.random() * 2 + 10).toFixed(1);
+        document.getElementById('hour-val').innerText = (Math.random() * 2 + 10).toFixed(1);
+        document.getElementById('mm-val').innerText = (Math.random() * 2 + 10).toFixed(1);
+        document.getElementById('mmm-val').innerText = (Math.random() * 2 + 10).toFixed(1);    
+        document.getElementById('m-val').innerText = (Math.random() * 2 + 10).toFixed(1);         
+    }
+    // Update every 2 seconds
+    setInterval(updateDashboard, 2000);
+</script>
+</body>
+</html>
